@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’re Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F0;--ink:#123B36;--gold:#9A6F1A;--card:#FFFFFF;--line:#C5D6CF;--on-gold:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E2B28;--ink:#EAF2EE;--gold:#E2B65A;--card:#153B36;--line:#2A5A53;--on-gold:#0E2B28}}
+:root[data-theme="dark"]{--bg:#0E2B28;--ink:#EAF2EE;--gold:#E2B65A;--card:#153B36;--line:#2A5A53;--on-gold:#0E2B28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:36px 22px 56px}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+.hero{text-align:center}
+.arch{width:230px;height:290px;margin:0 auto 26px;border-radius:115px 115px 14px 14px;border:2px solid var(--gold);padding:7px}
+.arch>div{width:100%;height:100%;border-radius:108px 108px 8px 8px;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.mono{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:64px;color:var(--gold)}
+.pre{margin:0 0 6px;font-size:16px;opacity:.85}
+h1{font-size:clamp(46px,13vw,72px);line-height:1.02;margin:0;font-style:italic}
+.tag{margin:16px auto 0;max-width:420px;font-size:18px}
+.count{display:flex;gap:10px;margin:30px 0 8px}
+.count div{flex:1;text-align:center;padding:12px 2px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.count b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;line-height:1.1}
+.count span{font-size:13px;opacity:.8}
+section{margin-top:38px}
+h2{font-size:32px;margin:0 0 14px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+.ev{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px;justify-content:space-between;align-items:baseline}
+.ev:first-child{border-top:0}
+.ev b{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600}
+.ev p{margin:0;font-size:15px;opacity:.85}
+.ev time{white-space:nowrap;font-size:15px;text-align:right}
+.info{text-align:center;padding:18px 0}
+.info p{margin:4px 0}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+a.btn,button{font:inherit;font-weight:500;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.solid{background:var(--gold);color:var(--on-gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-child{border-top:0}
+summary{font-weight:500;cursor:pointer}
+details p{margin:8px 0 0;font-size:16px}
+label{display:block;margin-top:14px;font-size:15px}
+input,select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:5px}
+.row{position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 4px;min-height:54px}
+#no{transition:transform .25s}
+#msg{min-height:1.6em;margin:10px 0 0;text-align:center;font-size:15px}
+footer{text-align:center;margin-top:40px;font-size:14px;opacity:.8}
+</style>
+<meta name="generator" content="Free Visual HTML Editor">
+</head>
+<body>
+<main>
+
+<header class="hero">
+<div class="arch"><div id="photoBox"></div></div>
+<p class="pre">Together with their families</p>
+<h1 id="names"></h1>
+<p class="tag" id="tag"></p>
+<div class="count" aria-label="Countdown">
+<div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>minutes</span></div><div><b id="s">0</b><span>seconds</span></div>
+</div>
+</header>
+
+<section>
+<h2>The celebrations</h2>
+<div class="card" id="events"></div>
+</section>
+
+<section>
+<h2>Venue</h2>
+<div class="card info">
+<p class="serif" style="font-size:24px" id="where"></p>
+<p id="dress"></p>
+<div class="links"><a class="btn" id="map" target="_blank" rel="noopener">View on map</a><a class="btn" id="cal" target="_blank" rel="noopener">Add to calendar</a></div>
+</div>
+</section>
+
+<section>
+<h2>Will you join us?</h2>
+<div class="card" style="padding-bottom:20px">
+<label for="name">Your name</label>
+<input id="name" placeholder="Type your name" autocomplete="name">
+
+
+<div class="row" id="row">
+<button class="solid" id="yes">Yes, count me in</button>
+<button id="no">Maybe next time</button>
+</div>
+<p id="msg" role="status"></p>
+</div>
+</section>
+
+<footer id="foot"></footer>
+</main>
+
+<script>
+/* ============ EDIT ONLY THIS BLOCK ============ */
+var CONFIG={
+groom:"Shravya", bride:"Naveen",
+photo:"couple.jpg",                      /* e.g. "couple.jpg" (file in the same folder). Leave empty for initials. */
+tagline:"are getting married, and your name is on the list. No pressure. Just a little.",
+date:"2026-12-10T10:00:00",    /* main ceremony, used for countdown and calendar */
+venue:"Your Venue Name, Mandya",
+mapLink:"https://maps.google.com", /* paste your Google Maps link */
+dress:"Traditional or smart casual. Comfortable shoes are strongly recommended.",
+events:[
+ {name:"Haldi", time:"13 Feb, 10:00 AM", note:"Wear something you don’t mind staining yellow."},
+ {name:"Sangeet", time:"13 Feb, 7:00 PM", note:"Dance floor opens at 7:30. Shyness closes at 7:31."},
+ {name:"Wedding", time:"14 Feb, 10:00 AM", note:"The muhurtham waits for no one."},
+ {name:"Reception", time:"14 Feb, 7:00 PM", note:"Dinner, photos, and more dinner."}
+],
+rsvpLink:"",                   /* optional: your Google Form link. If empty, WhatsApp is used. */
+whatsapp:"7411812432",       /* country code + number, no + sign */
+credit:"Invitation by VK Frames"
+};
+/* ============================================== */
+
+function $(i){return document.getElementById(i)}
+var G=CONFIG.groom,B=CONFIG.bride;
+$("names").textContent=G+" & "+B;
+$("tag").textContent=CONFIG.tagline;
+$("where").textContent=CONFIG.venue;
+$("dress").textContent="Dress code: "+CONFIG.dress;
+$("map").href=CONFIG.mapLink;
+$("foot").textContent=CONFIG.credit;
+document.title=G+" & "+B+" · You’re invited";
+
+/* photo or initials */
+var box=$("photoBox");
+if(CONFIG.photo){
+var img=new Image();img.alt=G+" and "+B;img.src=CONFIG.photo;
+img.onerror=function(){box.innerHTML='<span class="mono">'+G[0]+' &amp; '+B[0]+'</span>'};
+box.appendChild(img);
+}else{box.innerHTML='<span class="mono">'+G[0]+' &amp; '+B[0]+'</span>'}
+
+/* events */
+var ev="";CONFIG.events.forEach(function(e){
+ev+='<div class="ev"><div><b>'+e.name+'</b><p>'+e.note+'</p></div><time>'+e.time+'</time></div>'});
+$("events").innerHTML=ev;
+
+/* countdown */
+var target=new Date(CONFIG.date).getTime();
+function tick(){var t=Math.max(0,target-Date.now());
+$("d").textContent=Math.floor(t/864e5);$("h").textContent=Math.floor(t/36e5)%24;
+$("m").textContent=Math.floor(t/6e4)%60;$("s").textContent=Math.floor(t/1e3)%60}
+tick();setInterval(tick,1000);
+
+/* calendar link */
+function f(d){function p(n){return(n<10?"0":"")+n}
+return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+p(d.getHours())+p(d.getMinutes())+"00"}
+var s=new Date(CONFIG.date),e=new Date(s.getTime()+4*36e5);
+$("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(G+" & "+B+" Wedding")+"&dates="+f(s)+"/"+f(e)+"&location="+encodeURIComponent(CONFIG.venue);
+
+/* RSVP */
+function yes(){
+var n=$("name").value.trim()||"A guest";
+if(CONFIG.rsvpLink){window.open(CONFIG.rsvpLink,"_blank");$("msg").textContent="Thank you, "+n+". Please complete the form that just opened.";return}
+$("msg").textContent="Wonderful, "+n+". Opening WhatsApp to confirm.";
+var t="Hello! This is "+n+". I will attend "+G+" & "+B+"’s wedding. See you there!";
+window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t),"_blank")}
+$("yes").addEventListener("click",yes);
+
+/* playful button */
+var tries=0,no=$("no"),row=$("row"),lines=["Hmm, that button seems shy.","It keeps moving. Odd.","Perhaps that’s a sign.","Last chance to reconsider."];
+function dodge(ev){
+if(ev&&ev.cancelable)ev.preventDefault();
+tries++;
+if(tries>=5){no.textContent="Fine, I’ll come";no.style.transform="none";no.classList.add("solid");no.onclick=yes;return}
+var w=Math.max(0,row.clientWidth-no.offsetWidth);
+no.style.transform="translate("+(Math.random()*w-no.offsetLeft)+"px,"+(Math.random()*50-10)+"px)";
+$("msg").textContent=lines[tries-1]}
+no.addEventListener("mouseenter",dodge);
+no.addEventListener("touchstart",dodge,{passive:false});
+no.addEventListener("click",dodge);
+</script>
+
+
+<div id="fvhe-watermark" style="position:fixed!important;bottom:0!important;left:0!important;right:0!important;background:linear-gradient(90deg,#0d1520,#112040)!important;border-top:1px solid rgba(10,167,255,.45)!important;padding:8px 20px!important;text-align:center!important;font:500 12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif!important;color:rgba(230,240,255,.75)!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important"><span style="color:#0aa7ff;font-size:16px">✏️</span><span>Edited with <strong style="color:#4dc8ff">Free Visual HTML Editor</strong></span><span style="opacity:.35">|</span><a href="https://onlinegratis.net/buy/free-html-editor.php?src=watermark" target="_blank" rel="noopener" style="color:#f5b432;text-decoration:none;font-weight:700">⭐ Upgrade to PRO</a></div>
+</body></html>
